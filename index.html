@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0b0c">
+<title>MEN'S CULTURE | Perfumes, relojes y pulseras para hombre</title>
+<link rel="icon" href="logo-blanco.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="marca" href="#inicio">
+    <img src="logo-blanco.svg" alt="Logo MEN'S CULTURE" class="logo-img">
+    <span class="logo">MEN'S <b>CULTURE</b></span>
+  </a>
+  <nav>
+    <a href="#inicio">Inicio</a>
+    <a href="#catalogo-sec">Colección</a>
+    <a href="#nosotros">Nosotros</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+  <button id="btnCarrito" aria-label="Abrir carrito">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg>
+    <span id="contador">0</span>
+  </button>
+  <button id="btnMenu" class="btn-menu" aria-label="Abrir menú" aria-expanded="false">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+  </button>
+</header>
+
+<section class="hero" id="inicio">
+  <div class="hero-texto">
+    <span class="etiqueta">Colección 2026</span>
+    <h2>Huele a <span>carácter.</span><br><em>Viste a tu manera.</em></h2>
+    <p>Perfumes, relojes y pulseras para el hombre que no pasa desapercibido.</p>
+    <div class="botones">
+      <a href="#catalogo-sec" class="cta">Ver colección</a>
+      <a href="#nosotros" class="cta-borde">Conócenos</a>
+    </div>
+  </div>
+  <div class="hero-logo"><img src="logo-blanco.svg" alt="Oso frente a boxeador" class="hero-img"></div>
+</section>
+
+<div class="cinta"><div class="cinta-pista">
+  <span>PERFUMES</span><span>★</span><span>RELOJES</span><span>★</span><span>PULSERAS</span><span>★</span><span>ACTITUD</span><span>★</span>
+  <span>PERFUMES</span><span>★</span><span>RELOJES</span><span>★</span><span>PULSERAS</span><span>★</span><span>ACTITUD</span><span>★</span>
+</div></div>
+
+<section id="catalogo-sec" class="seccion">
+  <h2 class="titulo"><small>01 — Colección</small>Elige tu estilo</h2>
+  <div class="controles">
+    <input type="search" id="buscador" placeholder="Buscar producto...">
+    <div class="filtros">
+      <button class="filtro activo" data-cat="todos">Todos</button>
+      <button class="filtro" data-cat="perfumes">Perfumes</button>
+      <button class="filtro" data-cat="relojes">Relojes</button>
+      <button class="filtro" data-cat="pulseras">Pulseras</button>
+    </div>
+  </div>
+  <main id="catalogo" class="grid"></main>
+</section>
+
+<section class="beneficios">
+  <div><strong>Envío gratis</strong><span>En compras superiores a $200.000</span></div>
+  <div><strong>Pago seguro</strong><span>Tus datos siempre protegidos</span></div>
+  <div><strong>Calidad garantizada</strong><span>Productos originales</span></div>
+</section>
+
+<section id="nosotros" class="nosotros">
+  <h2 class="titulo claro"><small>02 — Nosotros</small>Fuerza en los detalles</h2>
+  <p>MEN'S CULTURE nace para el hombre que cuida su imagen sin perder su esencia. Seleccionamos fragancias y accesorios con carácter, calidad y estilo propio, porque la fuerza también se nota en los detalles.</p>
+  <div class="valores"><div>CARÁCTER</div><div>ESTILO</div><div>CALIDAD</div></div>
+</section>
+
+<aside id="carrito" class="carrito">
+  <div class="carrito-top"><h3>Tu carrito</h3><button id="cerrar" aria-label="Cerrar">✕</button></div>
+  <ul id="lista"></ul>
+  <p class="total">Total <strong id="total">$0</strong></p>
+  <button id="vaciar" class="secundario">Vaciar carrito</button>
+  <button id="comprar" class="cta">Finalizar compra</button>
+</aside>
+<div id="fondo" class="fondo"></div>
+
+<div id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="m-nombre">
+  <div class="modal-caja">
+    <button id="m-cerrar" class="m-cerrar" aria-label="Cerrar">✕</button>
+    <div class="m-visual"><img id="m-img" alt=""></div>
+    <div class="m-info">
+      <span id="m-tag" class="tag-sola"></span>
+      <h3 id="m-nombre"></h3>
+      <p id="m-precio" class="precio-grande"></p>
+      <div class="pestanas">
+        <button class="pestana activa" data-tab="desc">Descripción</button>
+        <button class="pestana" data-tab="carac">Características</button>
+        <button class="pestana" data-tab="uso">Ideal para</button>
+      </div>
+      <div id="tab-desc" class="panel activo"></div>
+      <div id="tab-carac" class="panel"></div>
+      <div id="tab-uso" class="panel"></div>
+      <button id="m-agregar" class="cta">Agregar al carrito</button>
+    </div>
+  </div>
+</div>
+<div id="aviso" class="aviso"></div>
+
+<footer id="contacto">
+  <div class="pie">
+    <div><img src="logo-blanco.svg" alt="" class="pie-logo"><p>Perfumes, relojes y pulseras para hombre.</p></div>
+    <div><h4>Contacto</h4><p>Cali, Colombia<br>contacto@menscultureshop.com</p></div>
+    <div><h4>Horario</h4><p>Lunes a sábado<br>9:00 a. m. – 7:00 p. m.</p></div>
+  </div>
+  <p class="copy">© 2026 MEN'S CULTURE · Proyecto de curso HTML, CSS y JavaScript</p>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
